@@ -130,6 +130,7 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
 #look .k{font-size:11px;font-weight:600;color:var(--ikb)}#look .n{font-size:18px;font-weight:600}#look .s{font-size:13px;color:#555}
 #look .row{display:flex;gap:8px;margin-top:4px}
 .walking .mk-dim,.walking .mk-tour{display:none}
+.evmode .mk-dim:not(.hasev),.evmode .mk-tour:not(.hasev){opacity:.28}
 .mk-dim,.mk-tour{position:relative}
 .evb{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:3px 9px 3px 3px;box-shadow:0 0 0 1px #9DB4FF,0 0 12px rgba(47,91,255,.55);white-space:nowrap;font-size:11px;font-weight:600;color:var(--ink);pointer-events:none}
 .mk-dim .evb{left:5px}
@@ -164,6 +165,7 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
    <div id="list"></div>
   </div>
   <div id="paneE" hidden>
+   <div class="chips" id="er"><button data-r="0" aria-pressed="false">Today</button><button data-r="7" aria-pressed="true">Next 7 days</button><button data-r="30" aria-pressed="false">Next 30 days</button></div>
    <div class="dates"><label>From<input type="date" id="eFrom"></label><label>To<input type="date" id="eTo"></label></div>
    <div class="chips" id="et"></div>
    <div id="elist"></div>
@@ -221,16 +223,11 @@ const G=[
   shows:['Tom Thayer, A Biography of the Sun','Constance DeJong, Time’s Wander (lower level)'],s:'2026-11-07',end:'2026-12-19',h:TS(600,1080)}
 ];
 const EV=[
- {g:'geisberg',d:'2026-12-01',e:'2026-12-05',t:'fair',site:false,title:'NADA Miami, Booth C19',where:'Miami'},
- {g:'ebgi',d:'2026-12-01',t:'other',title:'Gallery reopens after the holiday',where:'372 Broadway'},
- {g:'goodman',d:'2026-12-02',t:'talk',site:false,title:'Julie Mehretu in conversation with Renaud Proch',where:'Art Basel Awards'},
- {g:'gray',d:'2026-12-02',e:'2026-12-06',t:'fair',site:false,title:'Art Basel Miami Beach, Booth E9',where:'Miami Beach'},
- {g:'bortolami',d:'2026-12-02',e:'2026-12-06',t:'fair',site:false,title:'Art Basel Miami Beach, Booth B7',where:'Miami Beach'},
- {g:'canada',d:'2026-12-02',e:'2026-12-06',t:'fair',site:false,title:'Art Basel Miami Beach, Booth C12',where:'Miami Beach'}
+ {g:'ebgi',d:'2026-12-01',t:'other',title:'Gallery reopens after the holiday',where:'372 Broadway'}
 ];
 G.forEach(g=>{if(g.end&&g.end<='2026-12-31'&&g.shows.length)EV.push({g:g.id,d:g.end,t:'closing',title:g.shows[0],where:g.a})});
 EV.sort((a,b)=>a.d<b.d?-1:1);
-const TYPES={opening:'Opening',talk:'Gallery talk',closing:'Last day',fair:'Art fair',other:'Other'};
+const TYPES={opening:'Opening',talk:'Gallery talk',closing:'Last day',other:'Other'};
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmtT=m=>{const h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am',h12=((h+11)%12)+1;return h12+(mm?':'+String(mm).padStart(2,'0'):'')+ap};
 const fmtD=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
@@ -417,15 +414,21 @@ document.getElementById('gf').addEventListener('click',e=>{
 });
 // tabs
 const tabG=document.getElementById('tabG'),tabE=document.getElementById('tabE');
-function tab(e){tabG.setAttribute('aria-selected',!e);tabE.setAttribute('aria-selected',e);clearSel();paneG.hidden=e;paneE.hidden=!e;if(e)renderEvents()}
+function tab(e){document.body.classList.toggle('evmode',e);tabG.setAttribute('aria-selected',!e);tabE.setAttribute('aria-selected',e);clearSel();paneG.hidden=e;paneE.hidden=!e;if(e)renderEvents()}
 tabG.onclick=()=>tab(false);tabE.onclick=()=>tab(true);
 // events
 const eFrom=document.getElementById('eFrom'),eTo=document.getElementById('eTo'),et=document.getElementById('et'),elist=document.getElementById('elist');
-eFrom.value=nyNow().date;{const d=new Date(eFrom.value+'T12:00:00');d.setDate(d.getDate()+14);eTo.value=d.toISOString().slice(0,10)}
+eFrom.value=nyNow().date;{const d=new Date(eFrom.value+'T12:00:00');d.setDate(d.getDate()+7);eTo.value=d.toISOString().slice(0,10)}
 const ETON=new Set(Object.keys(TYPES));
 et.innerHTML=Object.entries(TYPES).map(([k,v])=>'<button data-t="'+k+'" aria-pressed="true">'+v+'</button>').join('');
 et.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.t;ETON.has(k)?ETON.delete(k):ETON.add(k);b.setAttribute('aria-pressed',ETON.has(k));renderEvents()});
 eFrom.onchange=eTo.onchange=renderEvents;
+const er=document.getElementById('er');
+er.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ er.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const t=nyNow().date,d=new Date(t+'T12:00:00');d.setDate(d.getDate()+(+b.dataset.r));eFrom.value=t;eTo.value=d.toISOString().slice(0,10);renderEvents()});
+[eFrom,eTo].forEach(i=>i.addEventListener('input',()=>er.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'))));
+
 function renderEvents(){
  renderBadges();
  const f=eFrom.value||'0000',t=eTo.value||'9999';
@@ -447,7 +450,7 @@ function select(id){
   (g.tour?(g.url?'<a class="cta" href="'+esc(g.url)+'" target="_blank" rel="noopener">Enter 3D tour</a>':''):'<button class="cta off" disabled>Not in 3D yet</button>')+
   '<div class="links">'+(g.web?'<a class="ghost" href="'+esc(g.web)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'<button class="ghost" id="walkHere">Walk to the door</button></div>'+
   (g.h?'<div class="sec">Hours</div>'+hoursList(g):'')+(g.note?'<div class="note">'+esc(g.note)+'</div>':'')+
-  (evs.length?'<div class="sec">Coming up</div>'+evs.map(x=>'<div class="caddr" style="margin-bottom:4px"><b style="color:var(--ikb);font-weight:600">'+fmtD(x.d)+'</b> · '+TYPES[x.t]+': '+esc(x.title)+'</div>').join(''):'');
+  (evs.length?'<div class="sec">Events</div>'+evs.map(x=>'<div class="caddr" style="margin-bottom:4px"><b style="color:var(--ikb);font-weight:600">'+fmtD(x.d)+'</b> · '+TYPES[x.t]+': '+esc(x.title)+'</div>').join(''):'');
  document.getElementById('back').onclick=clearSel;
  document.getElementById('walkHere').onclick=()=>{setView('street',true);walk(g.ll)};
  lookId=null;setView('street',true);walk(g.ll);
@@ -497,6 +500,7 @@ function renderBadges(){
  G.forEach(g=>{
   const old=g.el.querySelector('.evb');if(old)old.remove();
   const x=EV.find(e=>e.g===g.id&&e.site!==false&&ETON.has(e.t)&&(e.e||e.d)>=f&&e.d<=t);
+  g.el.classList.toggle('hasev',!!x);
   if(!x)return;const d=new Date(x.d+'T12:00:00');
   const b=document.createElement('span');b.className='evb';
   b.innerHTML='<span class="d">'+d.toLocaleDateString('en-US',{month:'short'})+'<b>'+d.getDate()+'</b></span>'+esc(TYPES[x.t]);
@@ -537,7 +541,7 @@ function updateLook(){
  if(!best){look.hidden=true;lookId=null;return}
  if(best.id===lookId)return;lookId=best.id;
  const st=status(best);
- look.innerHTML='<div class="k">'+(best.tour?'In 3D · ':'')+'You’re looking at</div><div class="n">'+esc(best.n)+'</div>'+(best.shows[0]?'<div class="s">'+esc(best.shows[0])+'</div>':'')+stHtml(st)+
+ look.innerHTML='<div class="k">'+(best.tour?'In 3D · ':'')+'You’re looking at</div><div class="n">'+esc(best.n)+'</div>'+(best.shows[0]?'<div class="s">'+esc(best.shows[0])+'</div>':'')+stHtml(st)+(()=>{const ne=EV.find(x=>x.g===best.id&&x.d>=nyNow().date);return ne?'<div class="s"><b style="color:var(--ikb)">'+fmtD(ne.d)+'</b> \u00b7 '+TYPES[ne.t]+'</div>':''})()+
   '<div class="row">'+(best.tour&&best.url?'<a class="solid" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="'+esc(best.url)+'" target="_blank" rel="noopener">Step inside in 3D</a>':'')+'<button class="ghost" id="lookMore">Details</button></div>';
  look.hidden=false;
  document.getElementById('lookMore').onclick=()=>select(best.id);
