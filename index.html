@@ -318,9 +318,21 @@ function pickBuilding(ll){
  SRC.forEach(f=>{const r=outer(f.geometry);if(!r||r.length<4)return;
   if(pip(ll,r)){const a=r.length;if(a>ha){ha=a;hit=f}}
   else{const cx=r.reduce((a,q)=>a+q[0],0)/r.length,cy=r.reduce((a,q)=>a+q[1],0)/r.length,d=meters(ll,[cx,cy]);if(d<nd){nd=d;near=f}}});
- return hit||(nd<22?near:null);
+ return hit||(nd<30?near:null);
 }
+let GEO=false;
+(function geocode(){
+ const one=g=>{const a=(g.a.split('&')[0].split(',')[0]).trim();
+  return fetch('https://photon.komoot.io/api/?limit=3&lat=40.7183&lon=-74.0035&q='+encodeURIComponent(a+', New York, NY 10013'))
+   .then(r=>r.json()).then(j=>{const f=(j.features||[]).find(f=>{const p=f.properties||{};return p.housenumber&&a.toLowerCase().startsWith(String(p.housenumber).toLowerCase())});
+    if(f){const c=f.geometry.coordinates;if(meters(c,g.ll)<450)g.ll=c}}).catch(()=>{})};
+ Promise.all(G.map(one)).then(()=>{GEO=true;G.forEach(g=>{g._mc=null});
+  const gs=map.getSource&&map.getSource('glow');
+  map.triggerRepaint();setTimeout(()=>capture(),300)});
+ setTimeout(()=>{if(!GEO){GEO=true;capture()}},6000);
+})();
 function capture(){
+ if(!GEO)return;
  SRC=null;
  let changed=false;
  G.filter(g=>!found[g.id]).forEach(g=>{
@@ -337,6 +349,7 @@ function capture(){
  map.getSource('galw').setData({type:'FeatureCollection',features:Object.values(found).filter(x=>!x.g.tour).map(x=>({type:'Feature',properties:{id:x.g.id,h:x.h,b:x.b},geometry:{type:'Polygon',coordinates:[x.ring]}}))});
  map.getSource('gal').setData({type:'FeatureCollection',features:Object.values(found).filter(x=>x.g.tour).map(x=>({type:'Feature',properties:{id:x.g.id,h:x.h,b:x.b},geometry:{type:'Polygon',coordinates:[x.ring]}}))});
  if(ids.length)map.setFilter('bld',['!',['in',['id'],['literal',ids]]]);
+ map.getSource('glow').setData({type:'FeatureCollection',features:Object.values(found).filter(x=>x.g.tour).map(x=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:x.c}}))});
  map.triggerRepaint();
 }
 // three.js layer: blue frame around every gallery building, band marking the gallery floor
@@ -358,7 +371,7 @@ function makeFrames(){
      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
      this.scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending})))};
     // contour in the shape of the building; tours also get a soft glow and blue glass
-    lines(grow(1.012),0,tour?0xDCE4FF:0x2F5BFF,1);
+    lines(grow(1.012),0,tour?0xDCE4FF:0x2F5BFF,1);lines(grow(1.022),0,0x2F5BFF,.55);
     if(tour){
      lines(grow(1.025),0,0x4A73FF,.7);lines(grow(1.04),0,0x2F5BFF,.35);
      const glass=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(grow(1.012)),{depth:Math.max(1,H-B),bevelEnabled:false}),new THREE.MeshBasicMaterial({color:0x2F5BFF,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending}));
