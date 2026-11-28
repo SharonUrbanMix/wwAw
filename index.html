@@ -119,100 +119,52 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
 .fopen .mk-dim:not(.open),.fopen .mk-tour:not(.open){opacity:.25}
 .fopen .item:not(.isopen){display:none}
 .walking #top{display:none}
-/* ===== Situationist / Naked City skin ===== */
-:root{--red:#E8341C;--ink:#111}
-body{background:#f3f3f1}
-#panel{background:#fff!important;backdrop-filter:none!important;border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
-.head{background:none!important;padding:20px 22px 12px!important}
-.brand{font-size:13px;font-weight:600;letter-spacing:.02em}
-.hood{font-family:Anton,Impact,sans-serif;font-size:58px;line-height:.95;letter-spacing:-.005em;margin-top:10px}
-.head .sub{font-size:15px;color:#111;margin-top:2px}
-.tabs button[aria-selected=true]{border-color:#111!important}
-.chips button{border:1.5px solid #111!important;border-radius:999px!important;color:#111!important;box-shadow:none!important}
-.chips button[aria-pressed=true]{background:#111!important;color:#fff!important;box-shadow:none!important}
-.views,.pill,.search input{box-shadow:0 0 0 1.5px #111!important;border-radius:999px}
-.views button[aria-pressed=true]{background:#111!important;color:#fff!important;box-shadow:none!important}
-.pill{color:#111!important}.mag{color:#111!important}
-.item:hover,.item:focus-visible,.ev:hover{background:#f3f3f1!important}
-.item.tour .sw{background:#fff!important;border:2px solid #111;border-radius:2px!important;box-shadow:none!important}
-.item.dim .sw{border:2px solid #111!important;border-radius:2px!important}
-.badge{background:none!important;color:var(--red)!important;border:1.5px solid var(--red)!important}
-.st.open{color:#111!important}.st.open::before{background:var(--red)!important;box-shadow:none!important}
-.cshow{background:none!important;border-top:1.5px solid #111;border-bottom:1.5px solid #111;border-radius:0!important;padding:12px 0!important}
-.cname{font-family:Anton,Impact,sans-serif;font-weight:400!important;font-size:34px!important;line-height:1!important;letter-spacing:.005em}
-.cta{background:#fff!important;color:#111!important;border:1.5px solid #111!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;text-align:left!important;padding:14px 56px 14px 16px!important;position:relative;font-weight:500!important;font-size:17px!important}
-.cta::after{content:"";position:absolute;right:14px;top:50%;width:38px;height:24px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 60'%3E%3Cpath d='M4 50 C 30 20, 56 14, 74 18' fill='none' stroke='%23E8341C' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M64 4 L88 18 L66 32 Z' fill='%23E8341C'/%3E%3C/svg%3E")}
-.cta.off{color:#999!important;border-color:#ccc!important}.cta.off::after{display:none}
-.ghost,.solid{border-radius:0!important;border:1.5px solid #111!important;background:#fff!important;color:#111!important;box-shadow:none!important}
-.ev .dt{background:#fff!important;color:#111!important;border:1.5px solid #111;border-radius:0!important}
-.ev .ty{color:var(--red)!important}
-.sec{color:#111!important;text-transform:none}
-/* pins */
+/* ===== clean white + Klein blue, red arrows for 3D tours ===== */
+:root{--red:#E8341C}
+body,#map{background:#f6f7f9}
+#hdr{position:fixed;left:0;right:0;top:0;height:64px;z-index:5;display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:1px solid #ececec;pointer-events:none}
+#hdr .lg{font-weight:800;font-size:28px;letter-spacing:-.04em}#hdr .lg b{color:var(--ikb)}
+#hdr .bar{width:1px;height:24px;background:#ddd}#hdr .lgt{font-size:19px;font-weight:500}
+#top{top:10px!important;left:420px!important;right:24px!important;z-index:6!important}
+.search input,.pill,.views{box-shadow:0 0 0 1px #ddd!important;min-height:44px}
+.search input{padding-top:10px;padding-bottom:10px}
+#panel{top:64px!important;left:0!important;bottom:0!important;width:340px!important;border-radius:0!important;box-shadow:1px 0 0 #ececec!important;background:#fff!important}
+.head{background:none!important}
+.hood{font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1;margin-top:4px}
+.head .sub{font-size:15px;color:#666;margin-top:4px}
+#cardbox{position:fixed;left:0;top:64px;bottom:0;width:340px;z-index:3;background:#fff;box-shadow:1px 0 0 #ececec;overflow:auto;padding:16px 22px 24px;display:none}
+#cardbox.on{display:block}
+#cardbox .back{font-size:14px;color:#666;padding:6px 0;margin-bottom:6px}
+#cardbox .cph{display:block;border-radius:14px;overflow:hidden;margin:4px 0 16px}
+#cardbox .cph img{display:block;width:100%;height:200px;object-fit:cover}
+#cardbox .kick{font-size:14px;color:#666}
+#cardbox .cname{font-size:28px!important;font-weight:700!important;letter-spacing:-.02em;margin:4px 0 12px!important}
+#cardbox .shows{padding-bottom:12px;border-bottom:1px solid #ececec;margin-bottom:12px}
+#cardbox .art{font-size:16px}#cardbox .ttl{font-size:16px;font-style:italic;margin-bottom:4px}
+#cardbox .dts{font-size:13px;color:#777;margin-top:2px}
+#cardbox .addr{font-size:15px}
+#cardbox .cta{margin-top:16px;border-radius:12px;background:#111;color:#fff;box-shadow:none;text-shadow:none;text-align:left;padding:14px 16px;font-size:16px;position:relative}
+#cardbox .cta::after{content:"\2192";position:absolute;right:16px}
+#cardbox .evl{font-size:13px;margin-bottom:4px}#cardbox .evl b{color:var(--ikb)}
+#hov{display:none!important}
+#links{display:none}
 #pins>.mk-tour{display:block!important;background:none;border:0;padding:0;cursor:pointer}
-.mk-tour .arr{display:block;width:64px;height:50px;filter:drop-shadow(0 1px 0 #fff)}
+.mk-tour .arr{display:block;width:58px;height:46px;filter:drop-shadow(0 1px 1px rgba(255,255,255,.9))}
 .mk-tour .stem{display:none!important}
-.mk-tour .in{display:none!important;position:absolute!important;left:-10px;bottom:calc(100% + 4px);transform:translateX(-50%);background:#fff!important;color:#111!important;border:1.5px solid #111;border-radius:0!important;box-shadow:none!important;animation:none!important;text-shadow:none!important;font-weight:700;font-size:16px!important;padding:6px 12px!important}
+.mk-tour .in{display:none!important;position:absolute!important;left:-6px;bottom:calc(100% + 6px);transform:translateX(-50%);background:#fff!important;color:#111!important;border-radius:10px!important;box-shadow:0 4px 16px rgba(0,0,0,.14)!important;animation:none!important;text-shadow:none!important;font-weight:600;font-size:15px!important;padding:8px 14px!important;white-space:nowrap}
 .mk-tour .in::after{display:none!important}
 .mk-tour.sel .in{display:block!important}
-.mk-dim .dot{border-radius:0!important;border:2px solid #111!important;background:#fff!important;box-shadow:none!important}
-.mk-dim .nm{background:#fff!important;color:#111!important;border:1.5px solid #111;border-radius:0!important;font-weight:700;font-size:15px!important;padding:5px 11px!important}
+.mk-dim .dot{display:none}
+.mk-dim .nm{background:#fff!important;color:#111!important;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.14);font-weight:600;font-size:15px!important;padding:7px 13px!important}
 .evb{display:none!important}.evmode .evb{display:flex!important}
-.evb{border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
-.evb .d{background:#111!important;border-radius:0!important;box-shadow:none!important}
-/* street view */
-.sign,.sign.tour{background:#fff!important;border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
-.sign b,.sign.tour b{color:#111!important;text-shadow:none!important}.sign span,.sign.tour span{color:#555!important}
-.sign::after{background:#111!important;box-shadow:none!important}
-.sign.tour{box-shadow:0 0 0 2px var(--red)!important}
-#look{border-radius:0!important;box-shadow:0 0 0 1.5px #111,0 10px 30px rgba(0,0,0,.12)!important}
-#look .k{color:var(--red)!important}
-#walk button{color:#111!important;border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
-#walk .exit{background:#111!important;color:#fff!important}
-/* legend */
-#legend{position:fixed;left:50%;bottom:18px;transform:translateX(calc(-50% + 180px));z-index:2;display:flex;gap:0;background:#fff;box-shadow:0 0 0 1.5px #111;font-size:14px;align-items:stretch}
+#legend{position:fixed;left:50%;bottom:18px;transform:translateX(calc(-50% + 170px));z-index:2;display:flex;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.10);font-size:14px;align-items:center}
 #legend span{display:flex;align-items:center;gap:10px;padding:10px 16px;white-space:nowrap}
-#legend span+span{border-left:1px solid #ccc}
-.lg-b{width:22px;height:16px;border:2px solid #111;display:inline-block}
-.lg-w{width:30px;border-top:2px dashed var(--red);display:inline-block}
+#legend span+span{border-left:1px solid #eee}
+.lg-b{width:20px;height:14px;background:#7F9BFF;border-radius:3px;display:inline-block}
+.lg-w{display:none}
 .walking #legend{display:none}
-@media(max-width:700px){#legend{display:none}.hood{font-size:40px}}
-/* ===== Naked City (cream paper) ===== */
-body,#map{background:#F3EEE2!important}
-#hdr{position:fixed;left:0;right:0;top:0;height:70px;z-index:5;display:flex;align-items:center;gap:16px;padding:0 28px;background:#F3EEE2;pointer-events:none}
-#hdr .lg{font-family:'Arial Black','Archivo Black',Inter,sans-serif;font-weight:900;font-size:40px;letter-spacing:-.04em;line-height:1}
-#hdr .lg b{color:#E8341C}
-#hdr .bar{width:1.5px;height:30px;background:#111}
-#hdr .lgt{font-size:22px;font-weight:400}
-#top{top:14px!important;left:540px!important;right:28px!important;z-index:6!important}
-.search input,.pill,.views{background:#F3EEE2!important}
-#panel{top:78px!important;left:0!important;bottom:0!important;width:330px!important;background:#F3EEE2!important;box-shadow:none!important;border-right:1.5px solid #111}
-.hood{font-size:68px!important;margin-top:0!important}
-.head .sub{font-size:22px!important}
-#cardbox{position:fixed;right:24px;top:96px;width:400px;max-height:calc(100vh - 120px);overflow:auto;z-index:4;background:#F3EEE2;border:1.5px solid #111;padding:22px 26px 24px;display:none}
-#cardbox.on{display:block}
-#cardbox .back{position:absolute;right:16px;top:12px;font-size:30px;line-height:1;color:#111;padding:4px 8px}
-#cardbox .kick{font-size:17px}
-#cardbox .cname{font-family:Inter,sans-serif!important;font-weight:800!important;font-size:34px!important;letter-spacing:-.02em;margin:14px 0 18px!important;line-height:1.05!important}
-#cardbox .shows{padding-bottom:14px;border-bottom:1.5px solid #111;margin-bottom:14px}
-#cardbox .art{font-size:20px}#cardbox .ttl{font-size:20px;font-style:italic;margin-bottom:6px}
-#cardbox .dts{font-size:13px;color:#555;margin-top:4px}
-#cardbox .addr{font-size:20px}
-#cardbox .cta{margin-top:18px;font-weight:800!important;font-size:20px!important;background:#F3EEE2!important}
-#cardbox .ghost{background:#F3EEE2!important}
-#cardbox .evl{font-size:13px;margin-bottom:4px}#cardbox .evl b{color:#E8341C}
+@media(max-width:900px){#cardbox,#panel{width:auto;right:0;top:auto;height:48vh}#top{left:8px!important;top:70px!important}#hdr .lgt{display:none}#legend{display:none}}
 
-#hov{position:fixed;z-index:7;width:260px;background:#F3EEE2;border:1.5px solid #111;padding:10px;box-shadow:6px 6px 0 rgba(0,0,0,.12)}
-#hov[hidden]{display:none}
-#hov .ph{display:block;border:1.5px solid #111;margin-bottom:8px}#hov img{display:block;width:100%;height:170px;object-fit:cover;}
-#hov .hn{font-weight:800;font-size:17px;margin-bottom:8px}
-#hov .hgo{display:block;border:1.5px solid #111;padding:8px 44px 8px 10px;font-weight:700;color:#111;text-decoration:none;position:relative}
-#hov .hgo::after{content:"";position:absolute;right:8px;top:50%;width:30px;height:20px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 60'%3E%3Cpath d='M4 50 C 30 20, 56 14, 74 18' fill='none' stroke='%23E8341C' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M64 4 L88 18 L66 32 Z' fill='%23E8341C'/%3E%3C/svg%3E")}
-#cardbox .cph{display:block;border:1.5px solid #111;margin-bottom:16px}#cardbox .cph img{display:block;width:100%;height:220px;object-fit:cover;}
-#links{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#legend{left:350px!important;transform:none!important;background:#F3EEE2!important;border-radius:999px;box-shadow:0 0 0 1.5px #111!important;overflow:hidden}
-.maplibregl-ctrl-group{background:#F3EEE2!important;box-shadow:0 0 0 1.5px #111!important;border-radius:6px!important}
-.mk-tour .in,.mk-dim .nm{background:#F3EEE2!important}
-@media(max-width:900px){#cardbox{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:60vh}#top{left:8px!important;top:76px!important}#hdr .lgt{display:none}}
 
 
 #signs{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
@@ -252,14 +204,14 @@ body,#map{background:#F3EEE2!important}
 <body>
 <div id="map"></div>
 <div id="pins"></div>
-<div id="legend"><span><i class="lg-b"></i>Gallery</span><span><svg viewBox="0 0 90 70" width="30" height="22"><path d="M4 22 C 30 0, 64 6, 78 50" fill="none" stroke="#E8341C" stroke-width="8" stroke-linecap="round"/><path d="M62 44 L80 64 L86 38 Z" fill="#E8341C"/></svg>3D tour available</span><span><i class="lg-w"></i>Gallery walk</span></div>
+<div id="legend"><span><i class="lg-b"></i>Gallery</span><span><svg viewBox="0 0 90 70" width="30" height="22"><path d="M4 22 C 30 0, 64 6, 78 50" fill="none" stroke="#E8341C" stroke-width="8" stroke-linecap="round"/><path d="M62 44 L80 64 L86 38 Z" fill="#E8341C"/></svg>3D tour available</span></div>
 <div id="signs" hidden></div>
 <div id="look" hidden></div>
 <div id="walkhint">Arrows or W A S D to walk · drag to look around</div>
 <div id="walk"><button class="up" data-m="f" aria-label="Forward">↑</button><button class="exit" id="walkExit">Exit</button><button data-m="l" aria-label="Turn left">↶</button><button data-m="b" aria-label="Back">↓</button><button data-m="r" aria-label="Turn right">↷</button></div>
 <aside id="panel">
  <div class="head">
-  <div class="hood">TRIBECA</div>
+  <div class="hood">Tribeca</div>
   <div class="sub">Gallery map</div>
   <div class="tabs" role="tablist"><button id="tabG" role="tab" aria-selected="true">Galleries</button><button id="tabE" role="tab" aria-selected="false">Events</button></div>
  </div>
@@ -286,7 +238,7 @@ body,#map{background:#F3EEE2!important}
 <div id="top">
  <div class="search"><span class="mag" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search galleries, artists, addresses" autocomplete="off" aria-label="Search"><div id="qres" role="listbox"></div></div>
  <button id="whenBtn" class="pill">When</button>
- <div class="views" role="group" aria-label="View"><button data-v="top" aria-pressed="true">Top</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="street" aria-pressed="false">Street</button></div>
+ <div class="views" role="group" aria-label="View"><button data-v="top" aria-pressed="false">Top</button><button data-v="3d" aria-pressed="true">3D</button><button data-v="street" aria-pressed="false">Street</button></div>
  <div id="whenPop" hidden><div class="wp-t">When are you going?</div><label>Date<input type="date" id="wDate"></label><label>Time<input type="time" id="wTime" step="900"></label><div class="wp-b"><button id="wNow" class="ghost">Right now</button><button id="wApply" class="solid">Show</button></div></div>
 </div>
 
@@ -368,24 +320,24 @@ const style={version:8,
  glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
  sources:{omt:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap contributors, OpenFreeMap'}},
  layers:[
-  {id:'bg',type:'background',paint:{'background-color':'#F3EEE2'}},
+  {id:'bg',type:'background',paint:{'background-color':'#f4f5f7'}},
   {id:'water',type:'fill',source:'omt','source-layer':'water',paint:{'fill-color':'#e4e6e8'}},
   {id:'park',type:'fill',source:'omt','source-layer':'park',paint:{'fill-color':'#eaebe6'}},
   {id:'road-case',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',ROADS]],
-   layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#cfc7b6','line-width':['interpolate',['exponential',1.6],['zoom'],13,2,17,22,19,60]}},
+   layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#e3e5ea','line-width':['interpolate',['exponential',1.6],['zoom'],13,2,17,22,19,60]}},
   {id:'road',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',ROADS]],
-   layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#FBF8F1','line-width':['interpolate',['exponential',1.6],['zoom'],13,1.2,17,18,19,52]}},
+   layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['exponential',1.6],['zoom'],13,1.2,17,18,19,52]}},
   {id:'bld',type:'fill-extrusion',source:'omt','source-layer':'building',minzoom:13,
    paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#ffffff',40,'#f7f8fb',120,'#eceff6',300,'#dfe4f0'],
-    'fill-extrusion-height':['coalesce',['get','render_height'],10],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.3}},
+    'fill-extrusion-height':['coalesce',['get','render_height'],10],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.96}},
   {id:'road-lbl',type:'symbol',source:'omt','source-layer':'transportation_name',minzoom:14.5,
-   layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':12,'text-transform':'uppercase','text-letter-spacing':.28},
-   paint:{'text-color':'#111111','text-halo-color':'#FBF8F1','text-halo-width':2.2}},
-  {id:'bld-edge',type:'line',source:'omt','source-layer':'building',minzoom:14,paint:{'line-color':'#3a3630','line-width':['interpolate',['linear'],['zoom'],15,.4,18,1.1],'line-opacity':.75}}
+   layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11},
+   paint:{'text-color':'#8a909c','text-halo-color':'#ffffff','text-halo-width':1.6}},
+  {id:'bld-edge',type:'line',source:'omt','source-layer':'building',minzoom:14,paint:{'line-color':'#3a3630','line-width':1,'line-opacity':0}}
  ]};
 const narrow=matchMedia('(max-width:700px)').matches;
 const pad=()=>narrow?{top:120,bottom:innerHeight*.3,left:20,right:20}:{top:90,bottom:40,left:340,right:40};
-const HOME={center:[-74.0034,40.7178],zoom:16.4,pitch:0,bearing:29};
+const HOME={center:[-74.0031,40.7181],zoom:16.5,pitch:55,bearing:29};
 const map=new maplibregl.Map({container:'map',style,...HOME,antialias:true,maxPitch:75,attributionControl:{compact:true}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),narrow?'top-right':'bottom-right');
 map.setPadding(pad());
@@ -447,7 +399,7 @@ function paperGeo(){
   pts.push(pts[0]);return pts.reverse()});
  return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[-75,40],[-73,40],[-73,41.5],[-75,41.5],[-75,40]]].concat(holes)}};
 }
-function paperMode(on){
+function paperMode(on){on=false;
  if(!map.getLayer||!map.getLayer('paper'))return;
  const vis=(id,v)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',v?'visible':'none')};
  ['paper','paper-edge','bld-flat'].forEach(id=>vis(id,on));
@@ -532,7 +484,6 @@ function makeFrames(){
      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
      this.scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false,blending:THREE.NormalBlending})))};
     // contour in the shape of the building; tours also get a soft glow and blue glass
-    lines(grow(1.006),0,0x111111,1);lines(grow(1.012),0,0x111111,.6);
     if(false){
      lines(grow(1.025),0,0x4A73FF,.7);lines(grow(1.04),0,0x2F5BFF,.35);
      const glass=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(grow(1.012)),{depth:Math.max(1,H-B),bevelEnabled:false}),new THREE.MeshBasicMaterial({color:0x2F5BFF,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending}));
@@ -556,14 +507,14 @@ map.on('load',()=>{
   'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(47,91,255,0)',.2,'rgba(47,91,255,.14)',.5,'rgba(47,91,255,.3)',.8,'rgba(30,70,240,.48)',1,'rgba(0,47,167,.62)']}},'bld');
  map.addSource('galall',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'neon-wide',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,6,18,22],'line-blur':['interpolate',['linear'],['zoom'],15,5,18,18],'line-opacity':0}},'bld');
- map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#111111','line-width':['interpolate',['linear'],['zoom'],15,1.6,18,4],'line-opacity':1}},'bld');
+ map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#111111','line-width':1,'line-opacity':0}},'bld');
  map.addSource('walk',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'walk',type:'line',source:'walk',paint:{'line-color':'#E8341C','line-width':['interpolate',['linear'],['zoom'],15,1.4,18,3],'line-dasharray':[2.4,1.8]}},'bld');
+ map.addLayer({id:'walk',type:'line',source:'walk',paint:{'line-color':'#E8341C','line-width':['interpolate',['linear'],['zoom'],15,1.4,18,3],'line-dasharray':[2.4,1.8]},layout:{visibility:'none'}},'bld');
  map.addSource('galw',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
+ map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':'#8FA8FF','fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
  map.addSource('gal',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'gal',type:'fill-extrusion',source:'gal',paint:{
-  'fill-extrusion-color':'#ffffff','fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}});
+  'fill-extrusion-color':IKB,'fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}});
  if(window.THREE){frames=makeFrames();map.addLayer(frames)}
  // stippled print texture for building blocks
  {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#d8d1c1';x.fillRect(0,0,64,64);
@@ -639,7 +590,7 @@ function select(id,stay){
  card.classList.add('on');
  const st=status(g),evs=EV.filter(x=>x.g===g.id&&(x.e||x.d)>=nyNow().date);
  const sh=g.shows.map(x=>{const i=x.indexOf(', ');return i>0?'<div class="art">'+esc(x.slice(0,i))+'</div><div class="ttl">'+esc(x.slice(i+2))+'</div>':'<div class="ttl">'+esc(x)+'</div>'}).join('');
- card.innerHTML='<button class="back" id="back" aria-label="Close">×</button><div class="kick">Tribeca, New York</div><div class="cname">'+esc(g.n)+'</div>'+(g.photo&&g.url?'<a class="cph" href="'+esc(g.url)+'" target="_blank" rel="noopener"><img src="'+esc(g.photo)+'" alt="'+esc(g.n)+'"></a>':'')+
+ card.innerHTML='<button class="back" id="back">\u2190 All galleries</button>'+(g.photo&&g.url?'<a class="cph" href="'+esc(g.url)+'" target="_blank" rel="noopener"><img src="'+esc(g.photo)+'" alt="'+esc(g.n)+'"></a>':'')+'<div class="kick">Tribeca, Manhattan</div><div class="cname">'+esc(g.n)+'</div>'+
   (sh?'<div class="shows">'+sh+(g.end?'<div class="dts">'+(g.s?fmtD(g.s)+' to ':'Through ')+fmtD(g.end)+(g.end>'2026-12-31'?', 2027':'')+'</div>':'')+'</div>':'')+
   '<div class="addr">'+esc(g.a)+'</div>'+(st.txt?'<div style="margin-top:4px">'+stHtml(st)+'</div>':'')+
   (g.tour&&g.url?'<a class="cta" href="'+esc(g.url)+'" target="_blank" rel="noopener">Step inside in 3D</a>':'')+
@@ -652,7 +603,7 @@ function select(id,stay){
 }
 function clearSel(){sel=null;G.forEach(x=>x.el.classList.remove('sel'));card.classList.remove('on');card.innerHTML=''}
 // views
-let VIEW='top';
+let VIEW='3d';
 function setView(v,quiet){
  VIEW=v;document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
  if(quiet)return;
@@ -765,7 +716,7 @@ const hov=document.getElementById('hov');let hovId=null,hovT=null;
 function showHov(g,pt){
  hovId=g.id;clearTimeout(hovT);
  if(map.getLayer('tour-solid'))map.setFilter('tour-solid',['==',['get','id'],g.id]);
- if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color',['case',['==',['get','id'],g.id],'#FBF8F1','#ffffff']);
+ 
  hov.innerHTML=(g.photo?'<a class="ph" href="'+esc(g.url)+'" target="_blank" rel="noopener"><img src="'+esc(g.photo)+'" alt="'+esc(g.n)+'"></a>':'')+
   '<div class="hn">'+esc(g.n)+'</div><a class="hgo" href="'+esc(g.url)+'" target="_blank" rel="noopener">Step inside in 3D</a>';
  const W=260,x=Math.min(innerWidth-W-12,pt.x+18),y=Math.max(80,Math.min(innerHeight-(g.photo?300:110),pt.y-60));
