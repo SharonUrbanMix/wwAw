@@ -371,8 +371,7 @@ function makeFrames(){
      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
      this.scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending})))};
     // contour in the shape of the building; tours also get a soft glow and blue glass
-    lines(grow(1.012),0,tour?0xDCE4FF:0x2F5BFF,1);lines(grow(1.022),0,0x2F5BFF,.55);
-    if(tour){
+    if(false){
      lines(grow(1.025),0,0x4A73FF,.7);lines(grow(1.04),0,0x2F5BFF,.35);
      const glass=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(grow(1.012)),{depth:Math.max(1,H-B),bevelEnabled:false}),new THREE.MeshBasicMaterial({color:0x2F5BFF,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending}));
      glass.position.z=B;this.scene.add(glass);
@@ -395,12 +394,12 @@ map.on('load',()=>{
   'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(47,91,255,0)',.2,'rgba(47,91,255,.14)',.5,'rgba(47,91,255,.3)',.8,'rgba(30,70,240,.48)',1,'rgba(0,47,167,.62)']}},'bld');
  map.addSource('galall',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'neon-wide',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,6,18,22],'line-blur':['interpolate',['linear'],['zoom'],15,5,18,18],'line-opacity':['case',['get','tour'],.6,0]}},'bld');
- map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,.8,18,1.8],'line-opacity':.9}},'bld');
+ map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,.8,18,1.8],'line-opacity':0}},'bld');
  map.addSource('galw',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
+ map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#8FA8FF',80,'#6E8CFF'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
  map.addSource('gal',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'gal',type:'fill-extrusion',source:'gal',paint:{
-  'fill-extrusion-color':'#2F5BFF','fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.22,'fill-extrusion-vertical-gradient':true}});
+  'fill-extrusion-color':IKB,'fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}});
  if(window.THREE){frames=makeFrames();map.addLayer(frames)}
 });
 map.on('idle',capture);
@@ -459,7 +458,7 @@ elist.addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)select(b
 function select(id,stay){
  const g=G.find(x=>x.id===id);if(!g)return;sel=g;
  G.forEach(x=>x.el.classList.toggle('sel',x===g));
- if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color',['case',['==',['get','id'],g.id],'#6E8CFF','#2F5BFF']);
+ if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color',['case',['==',['get','id'],g.id],'#0A0A0A',IKB]);
  paneG.style.display='none';paneE.style.display='none';card.classList.add('on');
  const st=status(g),evs=EV.filter(x=>x.g===g.id&&(x.e||x.d)>=nyNow().date);
  card.innerHTML='<button class="back" id="back">← Back</button><div class="cname">'+esc(g.n)+'</div><div class="caddr">'+esc(g.a)+', Tribeca</div><div style="margin-top:6px">'+stHtml(st)+'</div>'+
@@ -472,7 +471,7 @@ function select(id,stay){
  document.getElementById('walkHere').onclick=()=>{setView('street',true);walk(g.ll)};
  if(stay){if(!walking)map.easeTo({center:g.ll,zoom:Math.max(map.getZoom(),17.3),duration:900})}else{lookId=null;setView('street',true);walk(g.ll)}
 }
-function clearSel(){sel=null;G.forEach(x=>x.el.classList.remove('sel'));if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color','#2F5BFF');card.classList.remove('on');card.innerHTML='';paneG.style.display='';paneE.style.display=''}
+function clearSel(){sel=null;G.forEach(x=>x.el.classList.remove('sel'));if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color',IKB);card.classList.remove('on');card.innerHTML='';paneG.style.display='';paneE.style.display=''}
 // views
 let VIEW='3d';
 function setView(v,quiet){
