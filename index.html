@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;font:15px/1.45 Inter,system-ui,-apple-system,sans
  background:linear-gradient(135deg,#4A73FF 0%,var(--ikb2) 35%,var(--ikb) 100%);box-shadow:0 0 0 1px rgba(150,175,255,.9),0 0 10px rgba(47,91,255,.95),0 0 28px rgba(47,91,255,.75),0 0 60px rgba(0,47,167,.45);animation:neon 2.8s ease-in-out infinite}
 @keyframes neon{50%{box-shadow:0 0 0 1px rgba(170,190,255,1),0 0 14px rgba(70,110,255,1),0 0 40px rgba(47,91,255,.9),0 0 80px rgba(0,47,167,.55)}}
 .mk-tour .in::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ikb);transform:translateX(-50%) rotate(45deg);z-index:-1}
-.mk-tour .stem{display:block;width:2px;height:34px;margin:0 auto;background:linear-gradient(#6E8CFF,rgba(47,91,255,0));box-shadow:0 0 8px rgba(47,91,255,.9)}
+.mk-tour .stem{display:block;width:2px;height:40px;margin:0 auto;background:linear-gradient(#6E8CFF,rgba(47,91,255,0));box-shadow:0 0 8px rgba(47,91,255,.9)}
 .mk-tour.sel .in{background:linear-gradient(135deg,#2a2a2a,#000)}.mk-tour.sel .in::after{background:#000}
 .mk-dim{cursor:pointer;border:0;padding:0;background:none;font:inherit;display:flex;align-items:center;gap:6px}
 .mk-dim .dot{width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid #7F9BFF;box-shadow:0 0 6px rgba(47,91,255,.55)}
@@ -130,6 +130,8 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
 #look .k{font-size:11px;font-weight:600;color:var(--ikb)}#look .n{font-size:18px;font-weight:600}#look .s{font-size:13px;color:#555}
 #look .row{display:flex;gap:8px;margin-top:4px}
 .walking .mk-dim,.walking .mk-tour{display:none}
+#pins{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#pins>button{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
 .evmode .mk-dim:not(.hasev),.evmode .mk-tour:not(.hasev){opacity:.28}
 .mk-dim,.mk-tour{position:relative}
 .evb{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:3px 9px 3px 3px;box-shadow:0 0 0 1px #9DB4FF,0 0 12px rgba(47,91,255,.55);white-space:nowrap;font-size:11px;font-weight:600;color:var(--ink);pointer-events:none}
@@ -147,6 +149,7 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
 </head>
 <body>
 <div id="map"></div>
+<div id="pins"></div>
 <div id="signs" hidden></div>
 <div id="look" hidden></div>
 <div id="walkhint">Arrows or W A S D to walk · drag to look around</div>
@@ -286,7 +289,7 @@ G.forEach(g=>{
  el.className=g.tour?'mk-tour':'mk-dim';el.setAttribute('aria-label',g.n);
  el.innerHTML=g.tour?'<span class="in">'+esc(g.n)+'</span><span class="stem"></span>':'<span class="dot"></span><span class="nm">'+esc(g.n)+'</span>';
  el.addEventListener('click',e=>{e.stopPropagation();select(g.id)});
- g.el=el;g.mk=new maplibregl.Marker({element:el,anchor:g.tour?'bottom':'left',offset:g.tour?[0,-8]:[-5,0]}).setLngLat(g.ll).addTo(map);
+ el.style.visibility='hidden';g.el=el;document.getElementById('pins').appendChild(el);
 });
 const zoomCls=()=>document.body.classList.toggle('near',map.getZoom()>17);
 map.on('zoom',zoomCls);zoomCls();
@@ -300,15 +303,25 @@ function outer(geom){
  if(geom.type==='MultiPolygon'){let best=null,bl=0;geom.coordinates.forEach(p=>{if(p[0].length>bl){bl=p[0].length;best=p[0]}});return best}
  return null;
 }
+function pip(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+ if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))ins=!ins}return ins}
+let SRC=null;
+function pickBuilding(ll){
+ if(!SRC)SRC=map.querySourceFeatures('omt',{sourceLayer:'building'});
+ let hit=null,ha=0,near=null,nd=1e9;
+ SRC.forEach(f=>{const r=outer(f.geometry);if(!r||r.length<4)return;
+  if(pip(ll,r)){const a=r.length;if(a>ha){ha=a;hit=f}}
+  else{const cx=r.reduce((a,q)=>a+q[0],0)/r.length,cy=r.reduce((a,q)=>a+q[1],0)/r.length,d=meters(ll,[cx,cy]);if(d<nd){nd=d;near=f}}});
+ return hit||(nd<22?near:null);
+}
 function capture(){
+ SRC=null;
  let changed=false;
  G.filter(g=>!found[g.id]).forEach(g=>{
-  const p=map.project(g.ll);
-  if(p.x<0||p.y<0||p.x>innerWidth||p.y>innerHeight)return;
-  const fs=map.queryRenderedFeatures([[p.x-3,p.y-3],[p.x+3,p.y+3]],{layers:['bld']});
-  const f=fs[0];if(!f)return;const ring=outer(f.geometry);if(!ring)return;
+  const f=pickBuilding(g.ll);if(!f)return;const ring=outer(f.geometry);if(!ring)return;
   const h=f.properties.render_height||20,b=f.properties.render_min_height||0;
-  found[g.id]={g,ring,h,b,f};
+  const cx=ring.reduce((a,q)=>a+q[0],0)/ring.length,cy=ring.reduce((a,q)=>a+q[1],0)/ring.length;
+  found[g.id]={g,ring,h,b,f,c:[cx,cy]};g._mc=null;
   if(f.id!=null)ids.push(f.id);
   if(frames&&frames.addBuilding)frames.addBuilding(found[g.id]);
   changed=true;
@@ -382,7 +395,7 @@ map.on('load',()=>{
  map.addLayer({id:'neon-wide',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,6,18,22],'line-blur':['interpolate',['linear'],['zoom'],15,5,18,18],'line-opacity':['case',['get','tour'],.75,.45]}},'bld');
  map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#8FA8FF','line-width':['interpolate',['linear'],['zoom'],15,1,18,2.5],'line-opacity':.9}},'bld');
  map.addSource('galw',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#ffffff',120,'#eef1f8'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
+ map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#E6ECFF',120,'#C9D6FF'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
  map.addSource('gal',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'gal',type:'fill-extrusion',source:'gal',paint:{
   'fill-extrusion-color':'#2F5BFF','fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.22,'fill-extrusion-vertical-gradient':true}});
@@ -514,7 +527,22 @@ const SIGNS=G.map(g=>{const el=document.createElement('div');el.className='sign'
  el.addEventListener('click',()=>select(g.id));signs.appendChild(el);
  return {g,el,mc:null}});
 const meters=(a,b)=>{const k=Math.PI/180,x=(b[0]-a[0])*k*Math.cos((a[1]+b[1])/2*k),y=(b[1]-a[1])*k;return Math.sqrt(x*x+y*y)*R};
+function proj(M,p,cw,ch){const w=M[3]*p.x+M[7]*p.y+M[11]*p.z+M[15];if(w<=0)return null;
+ const x=(M[0]*p.x+M[4]*p.y+M[8]*p.z+M[12])/w,y=(M[1]*p.x+M[5]*p.y+M[9]*p.z+M[13])/w;
+ if(x<-1.2||x>1.2||y<-1.2||y>1.2)return null;return [(x+1)/2*cw,(1-y)/2*ch]}
+function placePins(M){
+ if(walking)return;
+ const cv=map.getCanvas(),cw=cv.clientWidth,ch=cv.clientHeight;
+ G.forEach(g=>{const f=found[g.id];
+  if(!g._mc)g._mc=maplibregl.MercatorCoordinate.fromLngLat(f?f.c:g.ll,f?f.h+1.5:0);
+  const q=proj(M,g._mc,cw,ch);
+  if(!q){g.el.style.visibility='hidden';return}
+  g.el.style.visibility='visible';
+  g.el.style.transform='translate('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px) '+(g.tour?'translate(-50%,-100%)':'translate(-7px,-50%)');
+ });
+}
 function updateSigns(M){
+ placePins(M);
  if(!walking){signs.hidden=true;return}
  signs.hidden=false;
  const cv=map.getCanvas(),cw=cv.clientWidth,ch=cv.clientHeight,c=map.getCenter().toArray();
