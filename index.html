@@ -347,7 +347,7 @@ G.forEach(g=>{
  const el=document.createElement('button');
  el.className=g.tour?'mk-tour':'mk-dim';el.setAttribute('aria-label',g.n);
  el.innerHTML=g.tour?'<span class="in">'+esc(g.n)+'</span><svg class="arr" viewBox="0 0 90 70" aria-hidden="true"><path d="M4 22 C 30 0, 64 6, 78 50" fill="none" stroke="#E8341C" stroke-width="7" stroke-linecap="round"/><path d="M62 44 L80 64 L86 38 Z" fill="#E8341C"/></svg>':'<span class="dot"></span><span class="nm">'+esc(g.n)+'</span>';
- el.addEventListener('click',e=>{e.stopPropagation();select(g.id)});
+ el.addEventListener('click',e=>{e.stopPropagation();select(g.id,true)});
  el.style.visibility='hidden';g.el=el;document.getElementById('pins').appendChild(el);
 });
 const zoomCls=()=>document.body.classList.toggle('near',map.getZoom()>17);
@@ -684,7 +684,7 @@ function updateSigns(M){
  const cv=map.getCanvas(),cw=cv.clientWidth,ch=cv.clientHeight,c=map.getCenter().toArray();
  SIGNS.forEach(s=>{
   const d=meters(c,s.g.ll);
-  if(d>160){s.el.style.display='none';return}
+  if(d>70){s.el.style.display='none';return}
   if(!s.mc)s.mc=maplibregl.MercatorCoordinate.fromLngLat(s.g.ll,((s.g.fl||1)-1)*4.2+5.5);
   const p=s.mc,w=M[3]*p.x+M[7]*p.y+M[11]*p.z+M[15];
   if(w<=0){s.el.style.display='none';return}
