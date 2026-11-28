@@ -315,10 +315,11 @@ let SRC=null;
 function pickBuilding(ll){
  if(!SRC)SRC=map.querySourceFeatures('omt',{sourceLayer:'building'});
  let hit=null,ha=0,near=null,nd=1e9;
- SRC.forEach(f=>{const r=outer(f.geometry);if(!r||r.length<4)return;
-  if(pip(ll,r)){const a=r.length;if(a>ha){ha=a;hit=f}}
-  else{const cx=r.reduce((a,q)=>a+q[0],0)/r.length,cy=r.reduce((a,q)=>a+q[1],0)/r.length,d=meters(ll,[cx,cy]);if(d<nd){nd=d;near=f}}});
- return hit||(nd<30?near:null);
+ SRC.forEach(f=>{const g=f.geometry,parts=g.type==='Polygon'?[g.coordinates[0]]:g.type==='MultiPolygon'?g.coordinates.map(p=>p[0]):[];
+  parts.forEach(r=>{if(!r||r.length<4)return;
+   if(pip(ll,r)){if(r.length>ha){ha=r.length;hit={f,ring:r}}}
+   else{const cx=r.reduce((a,q)=>a+q[0],0)/r.length,cy=r.reduce((a,q)=>a+q[1],0)/r.length,d=meters(ll,[cx,cy]);if(d<nd){nd=d;near={f,ring:r}}}})});
+ return hit||(nd<35?near:null);
 }
 let GEO=false;
 (function geocode(){
@@ -336,11 +337,11 @@ function capture(){
  SRC=null;
  let changed=false;
  G.filter(g=>!found[g.id]).forEach(g=>{
-  const f=pickBuilding(g.ll);if(!f)return;const ring=outer(f.geometry);if(!ring)return;
+  const pk=pickBuilding(g.ll);if(!pk)return;const f=pk.f,ring=pk.ring;
   const h=f.properties.render_height||20,b=f.properties.render_min_height||0;
   const cx=ring.reduce((a,q)=>a+q[0],0)/ring.length,cy=ring.reduce((a,q)=>a+q[1],0)/ring.length;
   found[g.id]={g,ring,h,b,f,c:[cx,cy]};g._mc=null;
-  if(f.id!=null)ids.push(f.id);
+  if(f.id!=null&&f.geometry.type==='Polygon')ids.push(f.id);
   if(frames&&frames.addBuilding)frames.addBuilding(found[g.id]);
   changed=true;
  });
