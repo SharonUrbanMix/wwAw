@@ -344,6 +344,8 @@ function capture(){
   if(frames&&frames.addBuilding)frames.addBuilding(found[g.id]);
   changed=true;
  });
+ console.log('[wwaw] capture',Object.keys(found).length,'of',G.length,'missing:',G.filter(g=>!found[g.id]).map(g=>g.id).join(','),'src',SRC&&SRC.length);
+ window.__wwaw={G,found,map};
  if(!changed)return;
  map.getSource('galall').setData({type:'FeatureCollection',features:Object.values(found).map(x=>({type:'Feature',properties:{tour:!!x.g.tour},geometry:{type:'LineString',coordinates:x.ring}}))});
  map.getSource('galw').setData({type:'FeatureCollection',features:Object.values(found).filter(x=>!x.g.tour).map(x=>({type:'Feature',properties:{id:x.g.id,h:x.h,b:x.b},geometry:{type:'Polygon',coordinates:[x.ring]}}))});
