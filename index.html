@@ -203,13 +203,11 @@ body,#map{background:#F3EEE2!important}
 
 #hov{position:fixed;z-index:7;width:260px;background:#F3EEE2;border:1.5px solid #111;padding:10px;box-shadow:6px 6px 0 rgba(0,0,0,.12)}
 #hov[hidden]{display:none}
-#hov .ph{display:block;border:1.5px solid #111;margin-bottom:8px}#hov img{display:block;width:100%;height:170px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-#hov .ph:hover img{filter:none}
+#hov .ph{display:block;border:1.5px solid #111;margin-bottom:8px}#hov img{display:block;width:100%;height:170px;object-fit:cover;}
 #hov .hn{font-weight:800;font-size:17px;margin-bottom:8px}
 #hov .hgo{display:block;border:1.5px solid #111;padding:8px 44px 8px 10px;font-weight:700;color:#111;text-decoration:none;position:relative}
 #hov .hgo::after{content:"";position:absolute;right:8px;top:50%;width:30px;height:20px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 60'%3E%3Cpath d='M4 50 C 30 20, 56 14, 74 18' fill='none' stroke='%23E8341C' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M64 4 L88 18 L66 32 Z' fill='%23E8341C'/%3E%3C/svg%3E")}
-#cardbox .cph{display:block;border:1.5px solid #111;margin-bottom:16px}#cardbox .cph img{display:block;width:100%;height:220px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-#cardbox .cph:hover img{filter:none}
+#cardbox .cph{display:block;border:1.5px solid #111;margin-bottom:16px}#cardbox .cph img{display:block;width:100%;height:220px;object-fit:cover;}
 #links{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #legend{left:350px!important;transform:none!important;background:#F3EEE2!important;border-radius:999px;box-shadow:0 0 0 1.5px #111!important;overflow:hidden}
 .maplibregl-ctrl-group{background:#F3EEE2!important;box-shadow:0 0 0 1.5px #111!important;border-radius:6px!important}
@@ -298,11 +296,11 @@ body,#map{background:#F3EEE2!important}
 {
 const T=(o,c)=>[o,c],TS=(o,c)=>({2:T(o,c),3:T(o,c),4:T(o,c),5:T(o,c),6:T(o,c)});
 const G=[
- {id:'nino',face:119,n:'Nino Mier Gallery',a:'380 Broadway',ll:[-74.00263,40.71807],tour:true,url:'https://gallerymix-landscrapes.netlify.app',web:'https://miergallery.com',
+ {id:'nino',face:119,n:'Nino Mier Gallery',a:'380 Broadway',ll:[-74.00263,40.71807],tour:true,url:'https://gallerymix-landscrapes.netlify.app',photo:'img/nino.jpg',web:'https://miergallery.com',
   shows:['Connie Harrison, Landscrapes'],s:'2026-10-30',end:'2026-12-16',h:TS(600,1080)},
- {id:'ebgi',face:119,n:'Anat Ebgi',a:'372 Broadway',ll:[-74.00290,40.71772],tour:true,url:'https://gallerymix-seed-memory.netlify.app',photo:'https://gallerymix-seed-memory.netlify.app/art/stimuli.jpg',web:'https://www.anatebgi.com',
+ {id:'ebgi',face:119,n:'Anat Ebgi',a:'372 Broadway',ll:[-74.00290,40.71772],tour:true,url:'https://gallerymix-seed-memory.netlify.app',photo:'img/ebgi.jpg',web:'https://www.anatebgi.com',
   shows:['Meeson Pae, Seed Memory'],s:'2026-11-06',end:'2026-12-19',h:TS(660,1080),closed:[['2026-11-26','2026-11-30']],note:'Closed Nov 26 to 28 for the holiday, reopens Dec 1.'},
- {id:'brown',face:119,n:'Matthew Brown',a:'390 Broadway',ll:[-74.00256,40.71824],tour:true,url:'https://gallerymix-tobias-pils.netlify.app',photo:'https://gallerymix-tobias-pils.netlify.app/art/w06-photo.jpg',web:'https://matthewbrowngallery.com/exhibitions/tobias-pils',
+ {id:'brown',face:119,n:'Matthew Brown',a:'390 Broadway',ll:[-74.00256,40.71824],tour:true,url:'https://gallerymix-tobias-pils.netlify.app',photo:'img/brown.jpg',web:'https://matthewbrowngallery.com/exhibitions/tobias-pils',
   shows:['Tobias Pils, Vincent van Gogh'],s:'2026-11-06',end:'2027-01-09',h:null},
  {id:'goodman',face:299,n:'Marian Goodman',a:'385 Broadway',ll:[-74.00212,40.71836],web:'https://www.mariangoodman.com',
   shows:['Nairy Baghramian, nameless'],s:'2026-11-11',end:'2027-01-16',h:TS(600,1080)},
