@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>wwAw Tribeca</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&family=Inter+Tight:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 :root{--ikb:#002FA7;--ikb2:#1747C9;--ikb3:#4D74DE;--ikb4:#B9C8F0;--ikb5:#EDF1FB;--ink:#0a0a0a;--mute:#8a8a8a;--line:#ececec}
@@ -119,6 +119,63 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
 .fopen .mk-dim:not(.open),.fopen .mk-tour:not(.open){opacity:.25}
 .fopen .item:not(.isopen){display:none}
 .walking #top{display:none}
+/* ===== Situationist / Naked City skin ===== */
+:root{--red:#E8341C;--ink:#111}
+body{background:#f3f3f1}
+#panel{background:#fff!important;backdrop-filter:none!important;border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
+.head{background:none!important;padding:20px 22px 12px!important}
+.brand{font-size:13px;font-weight:600;letter-spacing:.02em}
+.hood{font-family:Anton,Impact,sans-serif;font-size:58px;line-height:.95;letter-spacing:-.005em;margin-top:10px}
+.head .sub{font-size:15px;color:#111;margin-top:2px}
+.tabs button[aria-selected=true]{border-color:#111!important}
+.chips button{border:1.5px solid #111!important;border-radius:999px!important;color:#111!important;box-shadow:none!important}
+.chips button[aria-pressed=true]{background:#111!important;color:#fff!important;box-shadow:none!important}
+.views,.pill,.search input{box-shadow:0 0 0 1.5px #111!important;border-radius:999px}
+.views button[aria-pressed=true]{background:#111!important;color:#fff!important;box-shadow:none!important}
+.pill{color:#111!important}.mag{color:#111!important}
+.item:hover,.item:focus-visible,.ev:hover{background:#f3f3f1!important}
+.item.tour .sw{background:#fff!important;border:2px solid #111;border-radius:2px!important;box-shadow:none!important}
+.item.dim .sw{border:2px solid #111!important;border-radius:2px!important}
+.badge{background:none!important;color:var(--red)!important;border:1.5px solid var(--red)!important}
+.st.open{color:#111!important}.st.open::before{background:var(--red)!important;box-shadow:none!important}
+.cshow{background:none!important;border-top:1.5px solid #111;border-bottom:1.5px solid #111;border-radius:0!important;padding:12px 0!important}
+.cname{font-family:Anton,Impact,sans-serif;font-weight:400!important;font-size:34px!important;line-height:1!important;letter-spacing:.005em}
+.cta{background:#fff!important;color:#111!important;border:1.5px solid #111!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;text-align:left!important;padding:14px 56px 14px 16px!important;position:relative;font-weight:500!important;font-size:17px!important}
+.cta::after{content:"";position:absolute;right:14px;top:50%;width:38px;height:24px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 60'%3E%3Cpath d='M4 50 C 30 20, 56 14, 74 18' fill='none' stroke='%23E8341C' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M64 4 L88 18 L66 32 Z' fill='%23E8341C'/%3E%3C/svg%3E")}
+.cta.off{color:#999!important;border-color:#ccc!important}.cta.off::after{display:none}
+.ghost,.solid{border-radius:0!important;border:1.5px solid #111!important;background:#fff!important;color:#111!important;box-shadow:none!important}
+.ev .dt{background:#fff!important;color:#111!important;border:1.5px solid #111;border-radius:0!important}
+.ev .ty{color:var(--red)!important}
+.sec{color:#111!important;text-transform:none}
+/* pins */
+#pins>.mk-tour{display:block!important;background:none;border:0;padding:0;cursor:pointer}
+.mk-tour .arr{display:block;width:64px;height:50px;filter:drop-shadow(0 1px 0 #fff)}
+.mk-tour .stem{display:none!important}
+.mk-tour .in{display:none!important;position:absolute!important;left:-10px;bottom:calc(100% + 4px);transform:translateX(-50%);background:#fff!important;color:#111!important;border:1.5px solid #111;border-radius:0!important;box-shadow:none!important;animation:none!important;text-shadow:none!important;font-weight:700;font-size:16px!important;padding:6px 12px!important}
+.mk-tour .in::after{display:none!important}
+.mk-tour.sel .in{display:block!important}
+.mk-dim .dot{border-radius:0!important;border:2px solid #111!important;background:#fff!important;box-shadow:none!important}
+.mk-dim .nm{background:#fff!important;color:#111!important;border:1.5px solid #111;border-radius:0!important;font-weight:700;font-size:15px!important;padding:5px 11px!important}
+.evb{border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
+.evb .d{background:#111!important;border-radius:0!important;box-shadow:none!important}
+/* street view */
+.sign,.sign.tour{background:#fff!important;border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
+.sign b,.sign.tour b{color:#111!important;text-shadow:none!important}.sign span,.sign.tour span{color:#555!important}
+.sign::after{background:#111!important;box-shadow:none!important}
+.sign.tour{box-shadow:0 0 0 2px var(--red)!important}
+#look{border-radius:0!important;box-shadow:0 0 0 1.5px #111,0 10px 30px rgba(0,0,0,.12)!important}
+#look .k{color:var(--red)!important}
+#walk button{color:#111!important;border-radius:0!important;box-shadow:0 0 0 1.5px #111!important}
+#walk .exit{background:#111!important;color:#fff!important}
+/* legend */
+#legend{position:fixed;left:50%;bottom:18px;transform:translateX(calc(-50% + 180px));z-index:2;display:flex;gap:0;background:#fff;box-shadow:0 0 0 1.5px #111;font-size:14px;align-items:stretch}
+#legend span{display:flex;align-items:center;gap:10px;padding:10px 16px;white-space:nowrap}
+#legend span+span{border-left:1px solid #ccc}
+.lg-b{width:22px;height:16px;border:2px solid #111;display:inline-block}
+.lg-w{width:30px;border-top:2px dashed var(--red);display:inline-block}
+.walking #legend{display:none}
+@media(max-width:700px){#legend{display:none}.hood{font-size:40px}}
+
 #signs{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .sign{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 12px;box-shadow:0 0 0 1px #9DB4FF,0 0 14px rgba(47,91,255,.55);white-space:nowrap}
 .sign b{font-size:14px;font-weight:700;color:var(--ink)}.sign span{font-size:11px;color:#5a6a95}
@@ -156,15 +213,16 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 6px}
 <body>
 <div id="map"></div>
 <div id="pins"></div>
+<div id="legend"><span><i class="lg-b"></i>Gallery</span><span><svg viewBox="0 0 90 70" width="30" height="22"><path d="M4 22 C 30 0, 64 6, 78 50" fill="none" stroke="#E8341C" stroke-width="8" stroke-linecap="round"/><path d="M62 44 L80 64 L86 38 Z" fill="#E8341C"/></svg>3D tour available</span><span><i class="lg-w"></i>Gallery walk</span></div>
 <div id="signs" hidden></div>
 <div id="look" hidden></div>
 <div id="walkhint">Arrows or W A S D to walk · drag to look around</div>
 <div id="walk"><button class="up" data-m="f" aria-label="Forward">↑</button><button class="exit" id="walkExit">Exit</button><button data-m="l" aria-label="Turn left">↶</button><button data-m="b" aria-label="Back">↓</button><button data-m="r" aria-label="Turn right">↷</button></div>
 <aside id="panel">
  <div class="head">
-  <div class="logo" aria-label="wwAw">ww<b>A</b>w</div>
-  <div class="sub">Worldwide Art Web</div>
-  <div class="place">Tribeca, New York</div>
+  <div class="brand">Worldwide Art Web</div>
+  <div class="hood">TRIBECA</div>
+  <div class="sub">Gallery map · New York</div>
   <div class="tabs" role="tablist"><button id="tabG" role="tab" aria-selected="true">Galleries</button><button id="tabE" role="tab" aria-selected="false">Events</button></div>
  </div>
  <div class="body">
@@ -268,9 +326,9 @@ const style={version:8,
  glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
  sources:{omt:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap contributors, OpenFreeMap'}},
  layers:[
-  {id:'bg',type:'background',paint:{'background-color':'#f6f7f9'}},
-  {id:'water',type:'fill',source:'omt','source-layer':'water',paint:{'fill-color':'#e3e9f7'}},
-  {id:'park',type:'fill',source:'omt','source-layer':'park',paint:{'fill-color':'#eef0f4'}},
+  {id:'bg',type:'background',paint:{'background-color':'#f3f3f1'}},
+  {id:'water',type:'fill',source:'omt','source-layer':'water',paint:{'fill-color':'#e4e6e8'}},
+  {id:'park',type:'fill',source:'omt','source-layer':'park',paint:{'fill-color':'#eaebe6'}},
   {id:'road-case',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',ROADS]],
    layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#e4e6eb','line-width':['interpolate',['exponential',1.6],['zoom'],13,2,17,22,19,60]}},
   {id:'road',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',ROADS]],
@@ -279,8 +337,9 @@ const style={version:8,
    paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#ffffff',40,'#f7f8fb',120,'#eceff6',300,'#dfe4f0'],
     'fill-extrusion-height':['coalesce',['get','render_height'],10],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.3}},
   {id:'road-lbl',type:'symbol',source:'omt','source-layer':'transportation_name',minzoom:14.5,
-   layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11},
-   paint:{'text-color':'#9aa0ad','text-halo-color':'#ffffff','text-halo-width':1.6}}
+   layout:{'symbol-placement':'line','text-field':['get','name'],'text-font':['Noto Sans Italic'],'text-size':12},
+   paint:{'text-color':'#333333','text-halo-color':'#ffffff','text-halo-width':2}},
+  {id:'bld-edge',type:'line',source:'omt','source-layer':'building',minzoom:14,paint:{'line-color':'#cfcfcc','line-width':.7}}
  ]};
 const narrow=matchMedia('(max-width:700px)').matches;
 const pad=()=>narrow?{top:20,bottom:innerHeight*.46,left:20,right:20}:{top:40,bottom:40,left:380,right:40};
@@ -293,7 +352,7 @@ map.setPadding(pad());
 G.forEach(g=>{
  const el=document.createElement('button');
  el.className=g.tour?'mk-tour':'mk-dim';el.setAttribute('aria-label',g.n);
- el.innerHTML=g.tour?'<span class="in">'+esc(g.n)+'</span><span class="stem"></span>':'<span class="dot"></span><span class="nm">'+esc(g.n)+'</span>';
+ el.innerHTML=g.tour?'<span class="in">'+esc(g.n)+'</span><svg class="arr" viewBox="0 0 90 70" aria-hidden="true"><path d="M4 22 C 30 0, 64 6, 78 50" fill="none" stroke="#E8341C" stroke-width="7" stroke-linecap="round"/><path d="M62 44 L80 64 L86 38 Z" fill="#E8341C"/></svg>':'<span class="dot"></span><span class="nm">'+esc(g.n)+'</span>';
  el.addEventListener('click',e=>{e.stopPropagation();select(g.id)});
  el.style.visibility='hidden';g.el=el;document.getElementById('pins').appendChild(el);
 });
@@ -332,6 +391,18 @@ let GEO=false;
   map.triggerRepaint();setTimeout(()=>capture(),300)});
  setTimeout(()=>{if(!GEO){GEO=true;capture()}},6000);
 })();
+
+function walkPath(){
+ const pts=Object.values(found).map(x=>({c:x.c,id:x.g.id}));if(pts.length<2)return null;
+ let cur=pts.reduce((a,b)=>b.c[1]>a.c[1]?b:a),order=[cur],left=pts.filter(p=>p!==cur);
+ while(left.length){let bi=0,bd=1e9;left.forEach((p,i)=>{const d=meters(cur.c,p.c);if(d<bd){bd=d;bi=i}});cur=left.splice(bi,1)[0];order.push(cur)}
+ const k=Math.PI/180,lat0=40.718,mx=111320*Math.cos(lat0*k),my=110540,th=29*k;
+ const toL=c=>{const x=c[0]*mx,y=c[1]*my;return [x*Math.cos(th)-y*Math.sin(th),x*Math.sin(th)+y*Math.cos(th)]};
+ const toG=l=>{const x=l[0]*Math.cos(th)+l[1]*Math.sin(th),y=-l[0]*Math.sin(th)+l[1]*Math.cos(th);return [x/mx,y/my]};
+ const line=[order[0].c];
+ for(let i=1;i<order.length;i++){const a=toL(order[i-1].c),b=toL(order[i].c);line.push(toG([b[0],a[1]]),order[i].c)}
+ return {type:'Feature',properties:{},geometry:{type:'LineString',coordinates:line}};
+}
 function capture(){
  if(!GEO)return;
  SRC=null;
@@ -349,6 +420,7 @@ function capture(){
  window.__wwaw={G,found,map};
  if(!changed)return;
  map.getSource('galall').setData({type:'FeatureCollection',features:Object.values(found).map(x=>({type:'Feature',properties:{tour:!!x.g.tour},geometry:{type:'LineString',coordinates:x.ring}}))});
+ {const w=walkPath();if(w&&map.getSource('walk'))map.getSource('walk').setData(w)}
  map.getSource('galw').setData({type:'FeatureCollection',features:Object.values(found).filter(x=>!x.g.tour).map(x=>({type:'Feature',properties:{id:x.g.id,h:x.h,b:x.b},geometry:{type:'Polygon',coordinates:[x.ring]}}))});
  map.getSource('gal').setData({type:'FeatureCollection',features:Object.values(found).filter(x=>x.g.tour).map(x=>({type:'Feature',properties:{id:x.g.id,h:x.h,b:x.b},geometry:{type:'Polygon',coordinates:[x.ring]}}))});
  if(ids.length)map.setFilter('bld',['!',['in',['id'],['literal',ids]]]);
@@ -372,8 +444,9 @@ function makeFrames(){
     const lines=(P,step,col,op)=>{const v=[];const ring=z=>{for(let i=0;i<P.length;i++){const a=P[i],c=P[(i+1)%P.length];v.push(a.x,a.y,z,c.x,c.y,z)}};
      ring(B+.2);ring(H+.3);if(step)for(let z=B+step;z<H-.5;z+=step)ring(z);P.forEach(p=>v.push(p.x,p.y,B,p.x,p.y,H+.3));
      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
-     this.scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending})))};
+     this.scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false,blending:THREE.NormalBlending})))};
     // contour in the shape of the building; tours also get a soft glow and blue glass
+    lines(grow(1.006),0,0x111111,1);lines(grow(1.012),0,0x111111,.6);
     if(false){
      lines(grow(1.025),0,0x4A73FF,.7);lines(grow(1.04),0,0x2F5BFF,.35);
      const glass=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(grow(1.012)),{depth:Math.max(1,H-B),bevelEnabled:false}),new THREE.MeshBasicMaterial({color:0x2F5BFF,transparent:true,opacity:.14,depthWrite:false,blending:THREE.AdditiveBlending}));
@@ -393,16 +466,18 @@ function makeFrames(){
 map.on('load',()=>{
  map.setLight({anchor:'map',color:'#ffffff',intensity:.42,position:[1.4,215,35]});
  map.addSource('glow',{type:'geojson',data:{type:'FeatureCollection',features:G.filter(g=>g.tour).map(g=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:g.ll}}))}});
- map.addLayer({id:'glow',type:'heatmap',source:'glow',paint:{'heatmap-radius':['interpolate',['exponential',2],['zoom'],14,26,17,150,19,520],'heatmap-intensity':1.1,'heatmap-opacity':.95,
+ map.addLayer({id:'glow',type:'heatmap',source:'glow',paint:{'heatmap-radius':['interpolate',['exponential',2],['zoom'],14,26,17,150,19,520],'heatmap-intensity':1.1,'heatmap-opacity':0,
   'heatmap-color':['interpolate',['linear'],['heatmap-density'],0,'rgba(47,91,255,0)',.2,'rgba(47,91,255,.14)',.5,'rgba(47,91,255,.3)',.8,'rgba(30,70,240,.48)',1,'rgba(0,47,167,.62)']}},'bld');
  map.addSource('galall',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'neon-wide',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,6,18,22],'line-blur':['interpolate',['linear'],['zoom'],15,5,18,18],'line-opacity':['case',['get','tour'],.6,0]}},'bld');
- map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,.8,18,1.8],'line-opacity':0}},'bld');
+ map.addLayer({id:'neon-wide',type:'line',source:'galall',paint:{'line-color':'#2F5BFF','line-width':['interpolate',['linear'],['zoom'],15,6,18,22],'line-blur':['interpolate',['linear'],['zoom'],15,5,18,18],'line-opacity':0}},'bld');
+ map.addLayer({id:'neon-core',type:'line',source:'galall',paint:{'line-color':'#111111','line-width':['interpolate',['linear'],['zoom'],15,1.6,18,4],'line-opacity':1}},'bld');
+ map.addSource('walk',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ map.addLayer({id:'walk',type:'line',source:'walk',layout:{'line-join':'miter'},paint:{'line-color':'#E8341C','line-width':['interpolate',['linear'],['zoom'],15,1.4,18,3],'line-dasharray':[3,2.2]}},'bld');
  map.addSource('galw',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
- map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#8FA8FF',80,'#6E8CFF'],'fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
+ map.addLayer({id:'galw',type:'fill-extrusion',source:'galw',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':.96}});
  map.addSource('gal',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'gal',type:'fill-extrusion',source:'gal',paint:{
-  'fill-extrusion-color':IKB,'fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}});
+  'fill-extrusion-color':'#ffffff','fill-extrusion-height':['+',['get','h'],.2],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}});
  if(window.THREE){frames=makeFrames();map.addLayer(frames)}
 });
 map.on('idle',capture);
@@ -461,7 +536,7 @@ elist.addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)select(b
 function select(id,stay){
  const g=G.find(x=>x.id===id);if(!g)return;sel=g;
  G.forEach(x=>x.el.classList.toggle('sel',x===g));
- if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color',['case',['==',['get','id'],g.id],'#0A0A0A',IKB]);
+ if(map.getLayer('gal'))
  paneG.style.display='none';paneE.style.display='none';card.classList.add('on');
  const st=status(g),evs=EV.filter(x=>x.g===g.id&&(x.e||x.d)>=nyNow().date);
  card.innerHTML='<button class="back" id="back">← Back</button><div class="cname">'+esc(g.n)+'</div><div class="caddr">'+esc(g.a)+', Tribeca</div><div style="margin-top:6px">'+stHtml(st)+'</div>'+
@@ -474,7 +549,7 @@ function select(id,stay){
  document.getElementById('walkHere').onclick=()=>{setView('street',true);walk(g.ll)};
  if(stay){if(!walking)map.easeTo({center:g.ll,zoom:Math.max(map.getZoom(),17.3),duration:900})}else{lookId=null;setView('street',true);walk(g.ll)}
 }
-function clearSel(){sel=null;G.forEach(x=>x.el.classList.remove('sel'));if(map.getLayer('gal'))map.setPaintProperty('gal','fill-extrusion-color',IKB);card.classList.remove('on');card.innerHTML='';paneG.style.display='';paneE.style.display=''}
+function clearSel(){sel=null;G.forEach(x=>x.el.classList.remove('sel'));if(map.getLayer('gal'))card.classList.remove('on');card.innerHTML='';paneG.style.display='';paneE.style.display=''}
 // views
 let VIEW='3d';
 function setView(v,quiet){
@@ -544,7 +619,7 @@ function placePins(M){
   const q=proj(M,g._mc,cw,ch);
   if(!q){g.el.style.visibility='hidden';return}
   g.el.style.visibility='visible';
-  g.el.style.transform='translate('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px) '+(g.tour?'translate(-50%,-100%)':'translate(-7px,-50%)');
+  g.el.style.transform='translate('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px) '+(g.tour?'translate(-94%,-96%)':'translate(-7px,-50%)');
  });
 }
 function updateSigns(M){
