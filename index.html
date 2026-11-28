@@ -428,10 +428,10 @@ let GEO=false;
 // ---- torn fragments (Naked City)
 function paperGeo(){
  const k=Math.PI/180;let sd=7;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
- const isl=[{c:[-74.00268,40.71842],rx:330,ry:215},{c:[-74.00425,40.71705],rx:190,ry:150},{c:[-74.00662,40.71580],rx:170,ry:125}];
+ const isl=[{c:[-74.00310,40.71828],rx:300,ry:225},{c:[-74.00700,40.71555],rx:100,ry:85}];
  const holes=isl.map(o=>{const n=150,pts=[];let ph=[rr()*6,rr()*6,rr()*6];
   for(let i=0;i<n;i++){const t=i/n*2*Math.PI;
-   const j=1+.07*Math.sin(3*t+ph[0])+.05*Math.sin(7*t+ph[1])+.03*Math.sin(13*t+ph[2])+(rr()-.5)*.035;
+   const j=1+.05*Math.sin(3*t+ph[0])+.035*Math.sin(7*t+ph[1])+.02*Math.sin(13*t+ph[2])+(rr()-.5)*.03;
    let x=Math.cos(t)*o.rx*j,y=Math.sin(t)*o.ry*j;const a=-29*k,X=x*Math.cos(a)-y*Math.sin(a),Y=x*Math.sin(a)+y*Math.cos(a);
    pts.push([o.c[0]+X/(111320*Math.cos(o.c[1]*k)),o.c[1]+Y/110540])}
   pts.push(pts[0]);return pts.reverse()});
@@ -441,7 +441,7 @@ function paperMode(on){
  if(!map.getLayer||!map.getLayer('paper'))return;
  const vis=(id,v)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',v?'visible':'none')};
  ['paper','paper-edge','bld-flat'].forEach(id=>vis(id,on));
- ['bld','galw','gal','frames'].forEach(id=>vis(id,!on));
+ ['bld','galw','gal'].forEach(id=>vis(id,!on));
  document.body.classList.toggle('paper',on);
 }
 // ---- red dérive arcs linking the 3D tour galleries
