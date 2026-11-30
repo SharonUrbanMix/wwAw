@@ -776,7 +776,7 @@ addEventListener('keydown',e=>{
 });
 
 // ---- every NYC venue (data/venues.json), QR links /g/<id>, claim form
-const CLAIM_TO='sharon@urbanmix.tech';
+const CLAIM_TO='sharon.ayalon@gmail.com';
 let VEN=null,vMark=null;
 const venP=fetch('data/venues.json').then(r=>r.json()).then(j=>{VEN=j;return j}).catch(()=>{VEN=[];return []});
 const dbId=x=>{const v=VEN&&VEN.find(v=>v.site===x.id);return v?v.id:x.id};
