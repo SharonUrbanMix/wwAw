@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>wwAw Tribeca</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&family=Inter+Tight:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
@@ -199,6 +203,10 @@ body,#map{background:#f6f7f9}
  #panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:44vh}
  .head{padding:14px 18px 8px}.logo{font-size:27px}.place{font-size:18px;margin-top:8px}
 }
+#claimBox label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:10px}
+#claimBox input,#claimBox textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #ddd;border-radius:10px;padding:10px;font:inherit;font-size:14px;color:#111;background:#fff}
+#claimBox .cta{margin-top:14px}
+.vpin{width:14px;height:14px;border-radius:50%;background:#111;box-shadow:0 0 0 3px #fff,0 0 0 4px #111}
 </style>
 </head>
 <body>
@@ -598,6 +606,7 @@ function select(id,stay){
   (g.h?'<div class="sec">Hours</div>'+hoursList(g):'')+(g.note?'<div class="note">'+esc(g.note)+'</div>':'')+
   (evs.length?'<div class="sec">Events</div>'+evs.map(x=>'<div class="evl"><b>'+fmtD(x.d)+'</b> '+TYPES[x.t]+': '+esc(x.title)+'</div>').join(''):'');
  document.getElementById('back').onclick=clearSel;
+ addClaim(g);
  document.getElementById('walkHere').onclick=()=>{setView('street',true);walk(g.ll)};
  if(stay){if(!walking)map.easeTo({center:g.ll,zoom:Math.max(map.getZoom(),17.3),duration:900})}else{lookId=null;setView('street',true);walk(g.ll)}
 }
@@ -765,6 +774,56 @@ addEventListener('keydown',e=>{
  const m={arrowup:'f',w:'f',arrowdown:'b',s:'b',arrowleft:'l',a:'l',arrowright:'r',d:'r'}[k];
  if(m){e.preventDefault();act[m]()}
 });
+
+// ---- every NYC venue (data/venues.json), QR links /g/<id>, claim form
+const CLAIM_TO='sharon.ayalon@gmail.com';
+let VEN=null,vMark=null;
+const venP=fetch('data/venues.json').then(r=>r.json()).then(j=>{VEN=j;return j}).catch(()=>{VEN=[];return []});
+const dbId=x=>{const v=VEN&&VEN.find(v=>v.site===x.id);return v?v.id:x.id};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+function addClaim(x){
+ const id=dbId(x),dom=host(x.web||'');
+ card.insertAdjacentHTML('beforeend','<div class="sec">Is this your gallery?</div><button class="ghost" id="claimBtn" style="width:100%">Claim this gallery</button>'+
+  '<form id="claimBox" hidden><p class="note" style="margin-top:0">Claiming is free. Update your shows and openings, and we bring you a wwAw desk card with your own QR code.</p>'+
+  '<label>Your name<input name="name" required autocomplete="name"></label>'+
+  '<label>Role<input name="role" placeholder="Director, gallery manager..."></label>'+
+  '<label>Gallery email<input name="email" type="email" required autocomplete="email" placeholder="'+(dom?'you@'+esc(dom):'')+'"></label>'+
+  '<label>Current show<input name="show" placeholder="Artist, title, dates"></label>'+
+  '<label>Next opening<input name="opening" placeholder="Date, time, artist"></label>'+
+  '<label>Hours<input name="hours" placeholder="Tue to Sat, 11 to 6"></label>'+
+  '<label>Instagram<input name="ig" placeholder="@"></label>'+
+  '<label>Anything else<textarea name="more" rows="3"></textarea></label>'+
+  '<div class="note" id="claimDom"></div><button class="cta" type="submit">Send claim</button></form>');
+ const btn=document.getElementById('claimBtn'),f=document.getElementById('claimBox'),dn=document.getElementById('claimDom');
+ btn.onclick=()=>{f.hidden=false;btn.style.display='none';if(!f.hidden)f.querySelector('input').focus()};
+ f.email.addEventListener('input',()=>{const d=(f.email.value.split('@')[1]||'').toLowerCase();
+  dn.textContent=dom&&d&&!d.endsWith(dom)?'We confirm claims through the gallery’s own email (@'+dom+'). Using another address is fine, we’ll follow up to confirm.':''});
+ f.onsubmit=e=>{e.preventDefault();const v=k=>f[k].value.trim();
+  const body=['Gallery: '+x.n+' ('+id+')','Address: '+x.a,'','Name: '+v('name'),'Role: '+v('role'),'Email: '+v('email'),'Current show: '+v('show'),'Next opening: '+v('opening'),'Hours: '+v('hours'),'Instagram: '+v('ig'),'','Notes: '+v('more')].join('\n');
+  location.href='mailto:'+CLAIM_TO+'?subject='+encodeURIComponent('Claim: '+x.n+' ('+id+')')+'&body='+encodeURIComponent(body);
+  f.innerHTML='<p class="note">Your email app should open with the claim ready. Send it from your gallery address and we’ll confirm within two days.</p>'};
+}
+function selectVenue(v){
+ sel=null;G.forEach(x=>x.el.classList.remove('sel'));card.classList.add('on');
+ const i=v.show?v.show.indexOf(', '):-1;
+ card.innerHTML='<button class="back" id="back">← All galleries</button><div class="kick">'+esc(v.nb||'New York')+'</div><div class="cname">'+esc(v.n)+'</div>'+
+  (v.show?'<div class="shows">'+(i>0?'<div class="art">'+esc(v.show.slice(0,i))+'</div><div class="ttl">'+esc(v.show.slice(i+2))+'</div>':'<div class="ttl">'+esc(v.show)+'</div>')+(v.end?'<div class="dts">Through '+fmtD(v.end)+(v.end>'2026-12-31'?', '+v.end.slice(0,4):'')+'</div>':'')+'</div>':'')+
+  '<div class="addr">'+esc(v.a)+'</div>'+(v.web?'<div class="links"><a class="ghost" href="'+esc(v.web)+'" target="_blank" rel="noopener">Website</a></div>':'');
+ document.getElementById('back').onclick=()=>{clearSel();if(vMark){vMark.remove();vMark=null}};
+ addClaim({id:v.id,n:v.n,a:v.a,web:v.web});
+ if(vMark)vMark.remove();
+ const el=document.createElement('div');el.className='vpin';vMark=new maplibregl.Marker({element:el}).setLngLat(v.ll).addTo(map);
+ map.flyTo({center:v.ll,zoom:17.3,duration:1400,essential:true});
+}
+function routeTo(id){
+ if(!id)return false;id=decodeURIComponent(id).toLowerCase();
+ const v=VEN&&VEN.find(x=>x.id===id),gid=G.find(x=>x.id===id)?id:(v&&v.site&&G.find(x=>x.id===v.site)?v.site:null);
+ if(gid){tab(false);select(gid,true);return true}
+ if(v){tab(false);selectVenue(v);return true}
+ return false;
+}
+const qid=new URLSearchParams(location.search).get('g')||(location.pathname.match(/^\/g\/([^/?#]+)/)||[])[1];
+if(qid)Promise.all([venP,new Promise(r=>map.loaded()?r():map.once('load',r))]).then(()=>setTimeout(()=>routeTo(qid),400));
 
 }
 </script>
